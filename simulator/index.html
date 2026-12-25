@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Field Astronomy Simulator</title>
+<meta name="description" content="Find your position as surveyors did before GPS, by timing stars in the eyepiece of a theodolite.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d3340'/%3E%3Cpath d='M16 3v26M3 16h26' stroke='%23ff6f61' stroke-width='2'/%3E%3Ccircle cx='20' cy='12' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="vendor/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body data-screen="home">
+<main id="work">
+  <section id="stage" aria-label="Sky">
+    <div id="bar"><small id="clock"></small><p id="say" role="status"></p></div>
+    <div id="field">
+      <canvas id="sky" tabindex="0" aria-label="Night sky. Left and right arrows: next bright star, with Shift every visible star. Enter: observe it. Drag to turn."></canvas>
+      <svg id="th" viewBox="0 0 220 400" aria-hidden="true"><defs><linearGradient id="ga"><stop stop-color="#5d766f"/><stop offset=".5" stop-color="#a9bdb3"/><stop offset="1" stop-color="#54695f"/></linearGradient><linearGradient id="gw"><stop stop-color="#1c2a2b"/><stop offset="1" stop-color="#4d5f58"/></linearGradient></defs>
+<path d="M98 232 24 402h20l68-152zM122 232l74 170h-20l-68-152zM102 236h16l5 166H97z" fill="url(#gw)"/><path d="M72 226h76l-8 17H80z" fill="#7b8f86"/><path d="M80 212h9v15h-9zM106 212h9v15h-9zM131 212h9v15h-9z" fill="#2a3a39"/><rect x="66" y="196" width="88" height="19" rx="8" fill="url(#ga)"/><rect x="72" y="172" width="76" height="27" rx="9" fill="#8fa59b"/>
+<path d="M58 176V92q0-15 14-15h9v99zM162 176V92q0-15-14-15h-9v99z" fill="url(#ga)"/><path d="M80 78q30-34 60 0" fill="none" stroke="#33433f" stroke-width="8"/><circle cx="68" cy="150" r="8" fill="#263634"/><circle cx="153" cy="156" r="7" fill="#263634"/>
+<g id="tel" style="transform-origin:110px 118px"><rect x="66" y="102" width="92" height="32" rx="10" fill="#c5d4ca"/><path d="M66 122h92v4q0 8-9 8H75q-9 0-9-8z" fill="#7f958b"/><rect x="152" y="98" width="20" height="40" rx="6" fill="#33433f"/><rect x="50" y="109" width="19" height="18" rx="5" fill="#33433f"/><rect x="84" y="95" width="46" height="6" rx="3" fill="#33433f"/></g><circle cx="110" cy="118" r="9" fill="#33433f"/><rect x="88" y="180" width="44" height="10" rx="5" fill="#ffd98a"/></svg>
+      <div id="card">
+        <div id="lead"><h1>Field Astronomy Simulator</h1><p>Find your position as surveyors did before GPS: with a theodolite, a chronograph and the stars.</p></div>
+        <div id="slip">
+          <fieldset id="where"><legend>Tonight's station</legend>
+            <button type="button" data-w="milan" aria-pressed="true"><b>Milan, Politecnico</b><small>Piazza Leonardo da Vinci</small></button><button type="button" data-w="unknown" aria-pressed="false"><b>Unknown town</b><small>You find out where you were only at the end</small></button><button type="button" data-w="own" aria-pressed="false"><b>My own place</b><small>Your own coordinates, or any point on the map</small></button>
+          </fieldset>
+          <section id="own" aria-labelledby="own-t" hidden>
+            <header><button type="button" id="own-back" class="ic" aria-label="Back to the three stations" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><h2 id="own-t" tabindex="-1">My own place</h2></header>
+            <div id="own-f"><label for="own-q">Town</label><div class="find"><input id="own-q" type="text" role="combobox" aria-expanded="false" aria-controls="own-r" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Search, or click on the map"><ul id="own-r" role="listbox" aria-label="Towns" hidden></ul></div>
+              <div class="co2"><label for="own-lat">Latitude</label><input id="own-lat" type="text" autocomplete="off" spellcheck="false" placeholder="45.478 or 45 28 41 N" aria-describedby="own-lat-e"><p id="own-lat-e" class="err" role="status"></p>
+              <label for="own-lon">Longitude</label><input id="own-lon" type="text" autocomplete="off" spellcheck="false" placeholder="9.2262 or 9 13 34 E" aria-describedby="own-lon-e"><p id="own-lon-e" class="err" role="status"></p></div><p id="own-at"></p>
+              <button type="button" id="own-gps" class="soft">Use my location</button><p id="own-gm" role="status"></p><p id="own-pr">Your position stays in this browser. If you share the link of the night, the link contains it.</p></div>
+            <div id="own-m"></div>
+          </section>
+          <fieldset id="when" class="seg"><legend>Night</legend><button type="button" data-n="tonight" aria-pressed="true">Tonight</button><button type="button" data-n="seventies" aria-pressed="false">In the 1970s</button><button type="button" data-n="date" aria-pressed="false">Choose a date</button>
+            <div id="when-d" hidden><div><label for="when-i">Date</label><input id="when-i" type="date"></div><div id="when-tb"><label for="when-t">Start, UTC</label><input id="when-t" type="time"></div><p id="when-at"></p></div><p id="when-msg" role="status"></p></fieldset>
+          <fieldset id="cond" class="seg"><legend>Sky</legend></fieldset>
+          <div class="row"><button id="go" class="main">Set up the theodolite</button><button class="link" data-dlg>How it works</button></div>
+          <p id="rep" class="fine" hidden><a data-rep target="_blank" rel="noopener">Report a problem</a></p>
+        </div>
+        <ol id="steps">
+          <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><path d="M32 5v54"/><path class="r" d="M5 32h54"/><path class="d" d="M17 51 40 22"/><circle class="s" cx="40" cy="22" r="4.500"/></svg><p><b>Time a star</b>Mark the instant when it crosses the red line.</p></li>
+          <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><path class="d" d="M5 32h54M32 5c-18 14-18 40 0 54M32 5c18 14 18 40 0 54"/><ellipse class="r" cx="38" cy="26" rx="15" ry="12" transform="rotate(-24 38 26)"/><circle class="s" cx="38" cy="26" r="3"/></svg><p><b>Draw its circle</b>You are somewhere on it.</p></li>
+          <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 44C22 40 44 28 58 8M10 6c4 22 18 42 46 50M3 26c20-4 40 0 58 14"/><circle class="p" cx="32" cy="32" r="6"/></svg><p><b>Cross three circles</b>Where they meet, there you are.</p></li>
+        </ol>
+      </div>
+      <div id="eye" hidden>
+        <canvas id="ec" aria-label="Eyepiece. The horizontal line is red: it marks one altitude. The lines are fixed at the centre. Drag the field, or use the arrow keys, to turn the telescope."></canvas>
+        <div id="chron"><p id="et"></p></div>
+        <div id="wv" class="wheel" title="Altitude screw: drag it"><button id="up" aria-label="Turn the telescope up">▲</button><i></i><button id="dn" aria-label="Turn the telescope down">▼</button></div>
+        <p id="esay" aria-hidden="true"></p>
+        <p id="ei"><b id="en"></b><span id="pips"></span></p>
+        <div id="ctl"><div id="wh" class="wheel" title="Azimuth screw: drag it"><button id="lf" aria-label="Turn the telescope left">◀</button><i></i><button id="rt" aria-label="Turn the telescope right">▶</button></div><button id="mark" class="main"><span id="mark-t">Mark</span><span class="key">space</span></button></div>
+        <button id="bk" class="link">Back to the sky</button>
+      </div>
+    </div>
+  </section>
+  <aside id="sheet" aria-label="Worksheet">
+    <button id="grip" aria-expanded="false" aria-controls="inner"><i></i><span id="sum"></span></button>
+    <div id="inner">
+      <header><h2>Station A</h2><div id="tabs" role="tablist" aria-label="Worksheet"><button id="t-chart" role="tab" aria-selected="true" aria-controls="p-chart">Chart</button><button id="t-book" role="tab" aria-selected="false" aria-controls="book">Field book<span id="nb"></span></button></div><nav>
+        <button id="b-link" class="ic" aria-label="Copy the link of this night" title="Copy the link of this night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.300 1.300M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.300-1.300"/></svg></button>
+        <button id="b-fig" class="ic" aria-pressed="true" aria-label="Constellations" title="Constellations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 18 4-7 6 2 4-8"/><circle cx="5" cy="18" r="1.600"/><circle cx="9" cy="11" r="1.600"/><circle cx="15" cy="13" r="1.600"/><circle cx="19" cy="5" r="1.600"/></svg></button>
+        <button class="ic" data-dlg aria-label="Help and notes" title="Help and notes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 7.800v.4"/></svg></button>
+        <button id="b-home" class="ic" aria-label="Change place, date or sky" title="Change place, date or sky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11.500 8-7 8 7M6.500 10v9h11v-9"/></svg></button></nav></header>
+      <div id="p-chart"><canvas id="chart" role="img" aria-label="Chart with the circles of equal altitude and the towns still possible"></canvas></div>
+      <div id="book"></div>
+      <div id="first"></div>
+      <p id="left"></p>
+    </div>
+    <div id="act"><p id="hint"></p><button id="cmp" class="main" hidden>Compare with the true position</button></div>
+  </aside>
+</main>
+<main id="final">
+  <section id="mapbox" aria-label="Map"><div id="map"></div>
+    <div id="legend"><span class="k sta">Station A</span><span class="k you">Your position</span><button class="k cir" data-l="circles" aria-pressed="true">Circles</button><button class="k ell" data-l="ellipse" aria-pressed="true">95% ellipse</button><button class="k del" data-l="delay" aria-pressed="true">Timing habit</button></div>
+    <div id="mz"><button id="mi" aria-label="Zoom in">+</button><button id="mo" aria-label="Zoom out">−</button><button id="mf">Fit</button></div>
+    <p id="mnote" role="status" hidden></p><button id="skip" class="main">Skip</button></section>
+  <article id="report"></article>
+</main>
+<dialog id="dlg" aria-labelledby="dlg-t"><form method="dialog"><button class="ic" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form><h2 id="dlg-t" tabindex="-1" autofocus>How it works</h2><div id="dlg-b"></div></dialog>
+</body>
+</html>

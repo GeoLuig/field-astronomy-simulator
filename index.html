@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find your position with the stars | Field Astronomy Simulator</title>
+<meta name="description" content="Before GPS, a surveyor could find a position with a theodolite, a watch and the night sky. Understand the method in a few minutes, then try it in the simulator.">
+<meta name="field-astronomy-home" content="1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Find your position with the stars">
+<meta property="og:description" content="Before GPS, a surveyor could find a position with a theodolite, a watch and the night sky. Here you can try it.">
+<meta property="og:url" content="https://geoluig.github.io/field-astronomy-simulator/">
+<meta property="og:image" content="https://geoluig.github.io/field-astronomy-simulator/img/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1526">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d3340'/%3E%3Cpath d='M16 3v26M3 16h26' stroke='%23ff6f61' stroke-width='2'/%3E%3Ccircle cx='20' cy='12' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="simulator/vendor/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="simulator/vendor/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body>
+<a class="jump" href="#how">Skip to the explanation</a>
+<nav id="bar" aria-label="Main"><a class="brand" href="#top">Field Astronomy <span>Simulator</span></a><a class="main" href="simulator/">Start observing</a><a class="ghost" href="#paper">The paper</a></nav>
+
+<header id="top">
+  <div class="air"><canvas id="sky" aria-hidden="true"></canvas><div class="veil"></div>
+  <div class="intro">
+    <div><h1>Find your position with the stars</h1>
+      <p>Before GPS, a surveyor could find a position with a theodolite, a watch and the night sky. Here you can try it.</p>
+      <p class="go"><a class="main" href="simulator/">Start observing</a><a class="ghost" href="#how">See how it works</a></p></div>
+    <a id="photo" href="img/night-large.webp" title="Enlarge the photograph"><img src="img/night-small.webp" width="800" height="800" alt="A total station on a tripod in the snow at night, with snowy mountains behind." fetchpriority="high"></a>
+  </div></div>
+  <ol id="steps">
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><path d="M32 5v54"/><path class="r" d="M5 32h54"/><path class="d" d="M17 51 40 22"/><circle class="s" cx="40" cy="22" r="4.5"/></svg><p><b>Time a star</b>Mark the instant when it crosses the line.</p></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><path class="d" d="M5 32h54M32 5c-18 14-18 40 0 54M32 5c18 14 18 40 0 54"/><ellipse class="r" cx="38" cy="26" rx="15" ry="12" transform="rotate(-24 38 26)"/><circle class="s" cx="38" cy="26" r="3"/></svg><p><b>Draw its circle</b>You are somewhere on it.</p></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 44C22 40 44 28 58 8M10 6c4 22 18 42 46 50M3 26c20-4 40 0 58 14"/><circle class="p" cx="32" cy="32" r="6"/></svg><p><b>Cross three circles</b>Where they meet, there you are.</p></li>
+  </ol>
+</header>
+
+<main>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+  <linearGradient id="ga"><stop stop-color="#5d766f"/><stop offset=".5" stop-color="#a9bdb3"/><stop offset="1" stop-color="#54695f"/></linearGradient><linearGradient id="gw"><stop stop-color="#1c2a2b"/><stop offset="1" stop-color="#4d5f58"/></linearGradient>
+  <linearGradient id="s1" x2="0" y2="1"><stop stop-color="#123a50"/><stop offset=".5" stop-color="#2b6377"/><stop offset=".74" stop-color="#b8956f"/></linearGradient>
+  <linearGradient id="s2" x2="0" y2="1"><stop stop-color="#0a2230"/><stop offset=".5" stop-color="#15465a"/><stop offset=".74" stop-color="#5a7f7c"/></linearGradient>
+  <linearGradient id="s3" x2="0" y2="1"><stop stop-color="#071820"/><stop offset=".5" stop-color="#0d3340"/><stop offset=".74" stop-color="#2a6066"/></linearGradient>
+  <linearGradient id="s4" x2="0" y2="1"><stop stop-color="#0b2632"/><stop offset="1" stop-color="#143b45"/></linearGradient>
+  <radialGradient id="lamp"><stop stop-color="#ffd98a" stop-opacity=".75"/><stop offset=".45" stop-color="#ffc56b" stop-opacity=".25"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient>
+  <g id="hill"><path fill="#1b4650" d="M0 168c30-18 52-30 84-22 30 8 44 24 80 12 34-12 56-34 92-26 28 6 40 24 64 36v72H0z"/><path fill="#10303a" d="M0 190c40-14 80-8 120-2 46 6 84-16 128-12 30 2 50 10 72 14v50H0z"/></g>
+  <g id="theo"><path d="M98 232 24 402h20l68-152zM122 232l74 170h-20l-68-152zM102 236h16l5 166H97z" fill="url(#gw)"/><path d="M72 226h76l-8 17H80z" fill="#7b8f86"/><path d="M80 212h9v15h-9zM106 212h9v15h-9zM131 212h9v15h-9z" fill="#2a3a39"/><rect x="66" y="196" width="88" height="19" rx="8" fill="url(#ga)"/><rect x="72" y="172" width="76" height="27" rx="9" fill="#8fa59b"/><path d="M58 176V92q0-15 14-15h9v99zM162 176V92q0-15-14-15h-9v99z" fill="url(#ga)"/><path d="M80 78q30-34 60 0" fill="none" stroke="#33433f" stroke-width="8"/><circle cx="68" cy="150" r="8" fill="#263634"/><circle cx="153" cy="156" r="7" fill="#263634"/></g>
+  <g id="tube"><rect x="66" y="102" width="92" height="32" rx="10" fill="#c5d4ca"/><path d="M66 122h92v4q0 8-9 8H75q-9 0-9-8z" fill="#7f958b"/><rect x="152" y="98" width="20" height="40" rx="6" fill="#33433f"/><rect x="50" y="109" width="19" height="18" rx="5" fill="#33433f"/><rect x="84" y="95" width="46" height="6" rx="3" fill="#33433f"/></g>
+  <g id="hub"><circle cx="110" cy="118" r="9" fill="#33433f"/><rect x="88" y="180" width="44" height="10" rx="5" fill="#ffd98a"/></g>
+</defs></svg>
+
+<section id="how" class="evening" aria-labelledby="h-eve">
+  <h2 id="h-eve">An evening of work</h2>
+  <ol class="strip">
+    <li><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="url(#s1)" d="M0 0h320v240H0z"/><g fill="#f1f5f4"><circle cx="42" cy="54" r="2.4"/><circle cx="118" cy="28" r="1.8"/><circle cx="196" cy="42" r="2.6"/><circle cx="284" cy="66" r="2.2"/><circle cx="246" cy="22" r="1.2"/><circle cx="78" cy="88" r="1.2"/></g><g fill="none" stroke="#a8e6f0" stroke-width="1.6"><circle cx="42" cy="54" r="9"/><circle cx="118" cy="28" r="9"/><circle cx="196" cy="42" r="9"/><circle cx="284" cy="66" r="9"/></g><use href="#hill"/>
+      <g transform="translate(58 104) rotate(-4)"><path fill="#f3eedf" d="M0 0h206v150H0z"/><path fill="none" stroke="#26343a" stroke-width="1.5" d="M58 14a46 46 0 1 0 .1 0M58 14v92M12 60h92M58 37a23 23 0 1 0 .1 0"/><g fill="#26343a" font-family="Literata,Georgia,serif" font-weight="600" font-size="11" text-anchor="middle"><text x="58" y="11">N</text><text x="109.5" y="64">E</text><text x="6.5" y="64">W</text></g><g fill="#c8372d"><circle cx="78" cy="38" r="4"/><circle cx="84" cy="80" r="4"/><circle cx="36" cy="84" r="4"/><circle cx="33" cy="42" r="4"/></g><path stroke="#26343a55" d="M122 30h72M122 50h72M122 70h72M122 90h72"/><path fill="none" stroke="#1d5fa0" stroke-width="1.7" stroke-linecap="round" d="M126 26c8-7 9 3 17-2s9 2 16-2M126 46c6-6 12 3 20-2s7 3 12-1M126 66c9-7 12 3 19-2M126 86c7-6 10 3 18-2s9 3 15-1"/></g>
+      <path d="m214 176 62 42" stroke="#c89b4a" stroke-width="7" stroke-linecap="round"/><path d="m205 170 11 4-5 7z" fill="#26343a"/></svg><p><b>Choose the stars.</b> The programme is prepared in advance, with stars on every side of the sky.</p></li>
+    <li><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="url(#s2)" d="M0 0h320v240H0z"/><g fill="#e8f1f2"><circle cx="30" cy="36" r="1.6"/><circle cx="92" cy="62" r="1.3"/><circle cx="150" cy="26" r="2"/><circle cx="222" cy="52" r="1.4"/><circle cx="292" cy="30" r="1.8"/></g><use href="#hill"/><path fill="#33251a" d="M0 206h320v34H0z"/><path fill="#4a3725" d="M0 202h320v8H0z"/>
+      <g fill="none" stroke="#ffd98a" stroke-width="2.2" stroke-linecap="round"><path d="M42 40a14 14 0 0 1 0 22M52 32a26 26 0 0 1 0 38M62 24a38 38 0 0 1 0 54" opacity=".85"/></g><path d="M34 52 60 118" stroke="#c9d6d2" stroke-width="2.4"/><circle cx="34" cy="51" r="3" fill="#c9d6d2"/>
+      <rect x="44" y="116" width="122" height="86" rx="9" fill="#2c4a4a"/><rect x="50" y="122" width="110" height="74" rx="5" fill="#a9bdb3"/><circle cx="83" cy="160" r="26" fill="#263634"/><path stroke="#5d766f" stroke-width="2" d="M62 150h42M58 160h50M62 170h42M70 141h26M70 179h26"/><rect x="118" y="132" width="34" height="13" rx="2" fill="#f6f1e2"/><path stroke="#c8372d" stroke-width="2" d="M138 132v13"/><circle cx="127" cy="172" r="8" fill="#33433f"/><circle cx="146" cy="172" r="8" fill="#33433f"/>
+      <g transform="translate(236 154)"><rect x="-6" y="-61" width="12" height="13" rx="3" fill="#8fa39a"/><rect x="29" y="-48" width="9" height="11" rx="3" fill="#c8372d" transform="rotate(40 33 -42)"/><circle r="50" fill="#8fa39a"/><circle r="44" fill="#f6f1e2"/><path stroke="#26343a" stroke-width="1.8" d="M0-40v7M0 40v-7M40 0h-7M-40 0h7M20-34.600l-3 5.200M34.600-20l-5.200 3M34.600 20l-5.200-3M20 34.600l-3-5.200M-20 34.600l3-5.200M-34.600 20l5.200-3M-34.600-20l5.200 3M-20-34.600l3 5.2"/><circle cy="17" r="9" fill="#e6dfca"/><path stroke="#26343a" d="M0 17v-6"/><path stroke="#15262c" stroke-width="2.6" stroke-linecap="round" d="M0 8v-44"/><circle r="3.5" fill="#15262c"/></g></svg><p><b>Set the watch.</b> A radio time signal gives the exact time. Today an app can do it too.</p></li>
+    <li><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="url(#s3)" d="M0 0h320v240H0z"/><g fill="#f1f5f4"><circle cx="24" cy="30" r="1.5"/><circle cx="62" cy="70" r="1.2"/><circle cx="100" cy="22" r="1.7"/><circle cx="148" cy="54" r="1.1"/><circle cx="188" cy="18" r="1.5"/><circle cx="262" cy="88" r="1.3"/><circle cx="302" cy="62" r="1.6"/><circle cx="44" cy="110" r="1"/><circle cx="302" cy="20" r="3.2"/></g><path d="M186 112 297 23" stroke="#ff6f61" stroke-width="1.4" stroke-dasharray="3 5"/><use href="#hill"/><path fill="#081d25" d="M0 214c70-10 200-8 320 0v26H0z"/>
+      <g transform="translate(120 78) scale(.38)"><use href="#theo"/><use href="#tube" transform="rotate(-38 110 118)"/><use href="#hub"/></g>
+      <g fill="#04121a" transform="translate(16)"><path d="M118 126c-7-4-15 0-17 7-1 6 2 11 7 13-13 4-21 14-23 30l-5 56h13l7-40 9 40h13l-7-52 6-24 14-9-4-7-13 6-6-5c6-3 9-9 6-15z"/><path d="M99 131c4-10 16-12 24-5l3 5z"/></g></svg><p><b>Time the crossings.</b> Watch the star in the telescope and note the instant it crosses the horizontal line.</p></li>
+    <li><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="url(#s4)" d="M0 0h320v240H0z"/><g><path fill="#071820" d="M24 22h84v92H24z"/><g fill="#f1f5f4"><circle cx="44" cy="44" r="1.7"/><circle cx="72" cy="36" r="1.2"/><circle cx="90" cy="60" r="1.9"/><circle cx="54" cy="70" r="1.1"/></g><path fill="#1b4650" d="M24 96c20-12 34-14 50-6s22 0 34-6v30H24z"/><path fill="none" stroke="#6b5136" stroke-width="5" d="M24 22h84v92H24zM66 22v92"/></g><circle cx="214" cy="112" r="150" fill="url(#lamp)"/><path fill="#4a3725" d="M0 150h320v90H0z"/><path fill="#5d462f" d="M0 146h320v7H0z"/>
+      <path d="M284 158V84l-46-34" fill="none" stroke="#a9bdb3" stroke-width="5" stroke-linejoin="round"/><path fill="#c8372d" d="m214 66 34-30 14 18-38 26z"/><ellipse cx="284" cy="160" rx="22" ry="6" fill="#33433f"/>
+      <path fill="#efe8d4" d="M22 168c22-10 44-10 62-2 18-8 40-8 62 2v52c-22-8-44-8-62 0-18-8-40-8-62 0z"/><path stroke="#26343a" stroke-width="1.2" opacity=".75" d="M84 166v54M32 176c14-5 28-5 42-1M32 185c14-5 28-5 42-1M32 194c14-5 28-5 42-1M32 203c14-5 28-5 42-1M94 175c14-4 28-4 42 1M94 184c14-4 28-4 42 1M94 193c14-4 28-4 42 1M94 202c14-4 28-4 42 1M46 173v34M60 172v34M108 173v34M122 173v34" fill="none"/>
+      <g transform="translate(164 160)"><rect width="50" height="70" rx="6" fill="#26343a"/><rect x="6" y="7" width="38" height="13" rx="2" fill="#2b0c0a"/><text x="42" y="17.5" fill="#ff6f61" font-family="ui-monospace,Consolas,monospace" font-size="10" text-anchor="end">45.478</text><g fill="#c9d6d2"><path d="M7 27h8v6H7zM19 27h8v6h-8zM31 27h12v6H31zM7 38h8v6H7zM19 38h8v6h-8zM31 38h12v6H31zM7 49h8v6H7zM19 49h8v6h-8zM31 49h12v6H31zM7 60h8v5H7zM19 60h8v5h-8z"/><path fill="#c8372d" d="M31 60h12v5H31z"/></g></g>
+      <g transform="translate(228 176) rotate(6)"><path fill="#f3eedf" d="M0 0h76v52H0z"/><path fill="none" stroke="#1d5fa0" stroke-width="1.5" d="M4 38C26 34 50 22 70 6M12 4c8 18 26 34 54 42M3 20c24-2 48 4 70 18"/><circle cx="37" cy="26" r="4" fill="#c8372d"/></g></svg><p><b>Compute.</b> A star almanac and a calculator turn the readings into latitude and longitude.</p></li>
+  </ol>
+  <p class="fine">After Bennett and Freislich, Field Astronomy for Surveyors (1979).</p>
+</section>
+
+<section id="circle" class="demo d1" aria-labelledby="h-cir">
+  <div class="say"><h2 id="h-cir">One star, one circle</h2>
+    <p>Measure how high a star is, at a known instant. Everyone who sees it at that height stands on one circle on the Earth.</p></div>
+  <figure class="world"><canvas id="c-map" role="img" aria-label="Flat chart of the world. The circle holds every place where the star has the height you chose; its centre is the point under the star."></canvas><b id="c-milan" hidden>Milan</b><noscript><p>The chart needs JavaScript. The text explains the idea without it.</p></noscript></figure>
+  <div class="ctl">
+    <div class="need"><label for="c-alt">Height of <span id="c-name">Aldebaran</span>: <output id="c-out" for="c-alt">62.0°</output></label><input id="c-alt" type="range" min="20" max="80" step="0.1" value="62"><p id="c-rad" aria-live="polite"></p></div>
+    <ol class="beats"><li class="on">These are circles of equal altitude.</li><li>Two circles cross in two places.</li><li>The third star decides.</li></ol>
+    <p class="need"><button id="c-add" class="ghost" type="button">Add a star</button></p>
+  </div>
+  <svg id="c-arc" class="need" viewBox="0 0 280 300" role="img" aria-label="The theodolite and the star on its arc of altitude"><path d="M0 262c60-16 130-20 280-6v44H0z" fill="#081d25"/><path class="ax" d="M57 216h216M57 216V8"/><path class="ax q" d="M57 24a192 192 0 0 1 192 192"/><g id="c-tk"></g><g id="c-more"></g><path id="c-wedge"/><path id="c-ray"/><text id="c-deg"></text><g transform="translate(26 183) scale(.28)"><use href="#theo"/><g id="c-tube"><use href="#tube"/></g><use href="#hub"/></g><g id="c-star"><circle r="24" fill="#fff0"/><circle r="11" fill="#a8e6f03d"/><circle r="5" fill="#fff"/><circle class="ring" r="13"/></g></svg>
+</section>
+
+<section id="time" class="demo d2" aria-labelledby="h-tim">
+  <figure class="street"><div id="w-map" aria-label="Street map of Piazza Leonardo da Vinci, Milan, with the true position and the one you would find" role="img"></div><p id="w-note" role="status" hidden></p><noscript><p>The map needs JavaScript. The text explains the idea without it.</p></noscript></figure>
+  <div class="say"><h2 id="h-tim">Time is longitude</h2>
+    <p>The Earth turns by 15 arcseconds every second. If your watch is one second fast, your position moves 326 metres west in Milan. The latitude does not change.</p>
+    <div class="need watch"><div id="w-chron" aria-hidden="true"></div><div><label for="w-tau">Your watch is <output id="w-out" for="w-tau">right</output></label><input id="w-tau" type="range" min="-1" max="1" step="0.01" value="0"><p class="ends"><span>1 s slow</span><span>1 s fast</span></p><p id="w-res" aria-live="polite"></p></div></div>
+    <p>Pressing always late, or always early, does the same. The simulator measures it and shows you how to remove it.</p></div>
+</section>
+
+<section class="delay" aria-labelledby="h-del"><div class="sheet">
+  <h3 id="h-del">Everyone has a delay</h3>
+  <ul>
+    <li><svg viewBox="0 0 150 84" aria-hidden="true"><circle cx="44" cy="42" r="36"/><path d="M20 15v54M32 8v68M44 6v72M56 8v68M68 15v54"/><path class="t" d="M12 52 78 34"/><circle class="f" cx="49" cy="42" r="4"/><path d="M112 10v44" /><circle class="b" cx="112" cy="62" r="9"/><path class="t" d="M96 14c-6 18-6 34-1 46M128 14c6 18 6 34 1 46"/><path d="M100 10h24"/></svg><p><b>1796.</b> The Astronomer Royal, Nevil Maskelyne, dismissed his assistant because their star timings did not agree. It was nobody’s fault: each person has a constant timing error, later called the personal equation.</p></li>
+    <li><svg viewBox="0 0 150 84" aria-hidden="true"><circle cx="40" cy="42" r="31"/><circle cx="112" cy="42" r="31"/><path d="M40 15v5M40 64v5M13 42h5M62 42h5M112 15v5M112 64v5M85 42h5M134 42h5"/><path class="k" d="M40 42V19M112 42V19"/><path class="f k" d="M112 42 124 22"/><path class="a" d="M112 23a19 19 0 0 1 10 3"/><circle class="b" cx="40" cy="42" r="2.5"/><circle class="b" cx="112" cy="42" r="2.5"/></svg><p><b>Bessel</b> timed the same stars with an assistant and found more than one second between them. If you know your own delay, you can subtract it. You measure it where the longitude is already known.</p></li>
+    <li><svg viewBox="0 0 150 84" aria-hidden="true"><circle cx="42" cy="42" r="36"/><path class="t" d="M8 55 76 31"/><path class="t" d="M26 10v64M34 7v70"/><path class="f k" d="M46 6v72"/><circle class="f" cx="46" cy="42" r="4.5"/><path class="a" d="M54 18h14m-5-4 5 4-5 4"/><path d="M92 30h54v24H92z"/><path class="k" d="M96 47h6v-8h3v8h9v-8h3v8h9v-8h3v8h9v-8h3v8h4"/></svg><p><b>Repsold’s</b> impersonal micrometer let the observer keep a moving wire on the star, while the instrument recorded the time. There was no instant left to catch.</p></li>
+  </ul>
+  <p class="last">In the field, with a theodolite and a stopwatch, the timing error stayed. Latitude was right; longitude was not, and the measurements alone could not show it.</p>
+  <p class="fine">Sources: Bennett and Freislich (1979), sections 6.15 and 9.41; <a href="https://museospecola.difa.unibo.it/english/pas_int.html" target="_blank" rel="noopener">Museo della Specola, Bologna</a>; <a href="https://en.wikipedia.org/wiki/Personal_equation" target="_blank" rel="noopener">“Personal equation”, Wikipedia</a>.</p>
+</div></section>
+
+<section id="press" class="demo d4" aria-labelledby="h-pre">
+  <div class="say"><h3 id="h-pre">Three ways to press</h3>
+    <p>A star is not a surprise. You see it coming, so you may press late, on time or even early. That is why an online reaction test cannot tell you your correction.</p>
+    <p>If you start a stopwatch by hand on a ticking clock, your habit on the seconds enters too: what is left is the difference between the two.</p></div>
+  <div class="need try"><div class="tabs" role="group" aria-label="Choose a trial"><button type="button" data-t="surprise" aria-pressed="true">Surprise</button><button type="button" data-t="rhythm" aria-pressed="false">Rhythm</button><button type="button" data-t="star" aria-pressed="false">Star</button></div>
+    <div id="p-stage" tabindex="0" role="button" aria-describedby="p-say"><canvas id="p-c" aria-hidden="true"></canvas><span id="p-go" class="main">Start</span></div><p id="p-say" role="status"></p></div>
+  <div class="need res"><div id="p-plot"></div><p id="p-dif" aria-live="polite"></p><p class="fine">Screens show each frame a little late, so all three values shift slightly towards late. Nothing is sent: the results stay in this page.</p></div>
+</section>
+
+<section id="target" class="demo d3" aria-labelledby="h-tar">
+  <div class="say"><h2 id="h-tar">How close can you get?</h2>
+    <p>Scatter makes the cloud wide. Pressing always late, or always early, moves all of it, and your measurements alone will not tell you.</p>
+    <div class="need knobs">
+      <label for="t-n">Stars: <output id="t-no">4</output></label><input id="t-n" type="range" min="3" max="8" step="1" value="4">
+      <label for="t-s">Scatter of the marks: <output id="t-so"></output></label><input id="t-s" type="range" min="0.02" max="0.3" step="0.01" value="0.1">
+      <label for="t-d">You press <output id="t-do"></output></label><input id="t-d" type="range" min="-0.3" max="0.5" step="0.01" value="0.2"><p class="ends"><span>early</span><span>late</span></p>
+      <label class="sw"><input id="t-r" type="checkbox" role="switch"><i></i>Remove my timing error</label>
+    </div></div>
+  <figure class="bull"><canvas id="t-c" role="img" aria-label="Target around the true position with one dot for each of a hundred simulated nights"></canvas><figcaption id="t-out" aria-live="polite">A hundred nights, simulated in Milan.</figcaption></figure>
+</section>
+
+<section id="night" aria-label="The real night"><canvas id="trails" aria-hidden="true"></canvas>
+  <blockquote><p>A simulation cannot replace a night in the field: the cold, the waiting, the clouds, and the first time you see a star cross the line. It can only explain the method, and make you want to try.</p><p class="also">On a real night the plumb line matters too: the stars give astronomical coordinates, not those of a GNSS receiver.</p></blockquote></section>
+
+<div class="paper">
+<section id="paper" aria-labelledby="h-pap">
+  <h2 id="h-pap">Virtual Field Astronomy for Surveyors with Python: Real and Simulated Experiments Using Free Open-Source Planetarium Software</h2>
+  <div class="two"><div>
+    <p class="lead">The idea comes from this paper. It uses a free planetarium and Python to repeat the work of a field astronomer on a computer, then checks it with real observations.</p>
+    <dl><dt>Simulated</dt><dd>Altitudes from different planetarium programs usually give the right position to within 2 to 3 arcseconds, or better, when the difference between UT1 and UTC is applied.</dd><dt>Real</dt><dd>14 nights in Sondrio, between November 2022 and March 2023, with a total station.</dd><dt>Useful</dt><dd>The measured deflection of the vertical agrees with the Italian geoid model to within 2 to 3 arcseconds.</dd></dl></div>
+  <div class="get"><p><a class="main" href="https://doi.org/10.1061/JSUED2.SUENG-1557" target="_blank" rel="noopener">Read it at the journal</a></p>
+    <p><a class="ghost" href="paper/Barazzetti_2025_Virtual_Field_Astronomy_accepted_manuscript.pdf">Download the accepted manuscript (PDF, 5 MB)</a></p>
+    <p class="fine">This material may be downloaded for personal use only. Any other use requires prior permission of the American Society of Civil Engineers. This material may be found at <a href="https://ascelibrary.org/doi/10.1061/JSUED2.SUENG-1557" target="_blank" rel="noopener">https://ascelibrary.org/doi/10.1061/JSUED2.SUENG-1557</a>.</p></div></div>
+  <div class="cite"><p id="cite">Barazzetti, L. (2025). "Virtual Field Astronomy for Surveyors with Python: Real and Simulated Experiments Using Free Open-Source Planetarium Software." <i>Journal of Surveying Engineering</i>, 151(3), 04025006. https://doi.org/10.1061/JSUED2.SUENG-1557</p>
+    <p class="need copy"><button type="button" class="ghost" data-copy="cite">Copy citation</button><button type="button" class="ghost" data-copy="bib">Copy BibTeX</button><span id="copied" role="status"></span></p>
+    <details><summary>BibTeX</summary><pre id="bib">@article{barazzetti2025virtual,
+  author  = {Barazzetti, Luigi},
+  title   = {Virtual Field Astronomy for Surveyors with {Python}: Real and Simulated Experiments Using Free Open-Source Planetarium Software},
+  journal = {Journal of Surveying Engineering},
+  volume  = {151},
+  number  = {3},
+  pages   = {04025006},
+  year    = {2025},
+  doi     = {10.1061/JSUED2.SUENG-1557}
+}</pre></details></div>
+  <p>Looking for north instead? See the <a href="https://doi.org/10.3390/s25061871" target="_blank" rel="noopener">paper on astronomical azimuth</a> and its <a href="https://geoluig.github.io/astronomical-azimuth/" target="_blank" rel="noopener">online calculators</a>.</p>
+</section>
+
+</div>
+</main>
+
+<footer id="end"><div class="air"><canvas id="sky2" aria-hidden="true"></canvas><div class="veil"></div>
+  <div class="final"><h2>The sky is clear tonight.</h2><p><a class="main" href="simulator/">Start observing</a></p></div></div>
+  <div class="cred">
+    <p>Bennett, G.G., Freislich, J.G. (1979). <i>Field Astronomy for Surveyors</i>. New South Wales University Press, Kensington. ISBN 0 86840 080 7.</p>
+    <details><summary>Data, maps and fonts: credits and licences</summary><p>Stars: Hipparcos, ESA (1997), and van Leeuwen (2007); faint stars in the eyepiece: Tycho-2, Høg et al. (2000), and Hipparcos; all from NASA HEASARC. Hipparcos and Tycho data: credit ESA, <a href="https://creativecommons.org/licenses/by-nc/3.0/igo/" target="_blank" rel="noopener">CC BY-NC 3.0 IGO</a>. Star names: IAU Catalog of Star Names (CC BY) and Bright Star Catalogue. Constellation names and figures: d3-celestial, Olaf Frohn (<a href="simulator/vendor/d3-celestial.LICENSE" target="_blank">BSD</a>). UT1−UTC: IERS EOP 20 C04 and leap seconds, Paris Observatory; predictions, IERS Bulletin A, U.S. Naval Observatory. Sun, Moon and planets: orbital elements by P. Schlyter. Nutation: coefficients from ERFA (<a href="simulator/vendor/erfa.LICENSE" target="_blank">licence</a>). Towns and coastlines: Natural Earth, public domain. Station points and street map (points extracted from Overture Maps): © OpenStreetMap contributors, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">ODbL</a>; tiles by <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, schema © OpenMapTiles; drawn with MapLibre GL JS (<a href="simulator/vendor/maplibre/LICENSE" target="_blank">BSD</a>). Fonts: Literata, Figtree, Caveat (<a href="simulator/vendor/fonts/literata.LICENSE" target="_blank">OFL</a>).</p></details></div>
+</footer>
+<dialog id="big" aria-label="Photograph"><button type="button" aria-label="Close the photograph"><img alt="A total station on a tripod in the snow at night, with snowy mountains behind." width="1512" height="2016"></button></dialog>
+</body>
+</html>
