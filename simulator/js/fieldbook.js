@@ -17,7 +17,7 @@ export function almanac(sky, s) {
   return { ra: `${Math.floor(ra / 36000)}<sup>h</sup>${p2(Math.floor(ra % 36000 / 600))}<sup>m</sup>${p2(ra % 600 / 10, 1)}<sup>s</sup>`, dec: `${p2(Math.floor(a / 3600))}°${p2(Math.floor(a % 3600 / 60))}′${p2(a % 60)}″ ${d < 0 ? 'S' : 'N'}` };
 }
 export const heading = (night, station, observer) => `<dl class="fhead"><div><dt>Station</dt><dd>${esc(station)}</dd></div><div><dt>Date</dt><dd>${day(night.begin)}</dd></div>
-  <div><dt><label for="obs">Observer</label></dt><dd><input id="obs" maxlength="40" autocomplete="off" spellcheck="false" placeholder="your name" value="${esc(observer)}"></dd></div><div><dt>Theodolite</dt><dd>reads to 1″</dd></div>
+  <div><dt><label for="obs">Observer</label></dt><dd><input id="obs" maxlength="40" autocomplete="off" spellcheck="false" placeholder="your name" value="${esc(observer)}"></dd></div><div><dt>Theodolite</dt><dd>1″, tenths estimated</dd></div>
   <div><dt>Watch</dt><dd>mean time, UTC</dd></div><div><dt>DUT1</dt><dd>${sgn(dut1(night.begin), 1)}<sup>s</sup>${night.begin >= UT1_END ? ' assumed' : ''}</dd></div><div><dt>Sky</dt><dd>${cond(night.cond)}</dd></div></dl>`;
 /** One star. out: struck out. acts: buttons, already as HTML. */
 export function starHTML(sky, s, { out = false, bad = false, acts = '', rows = 0 } = {}) { // rows: lines of the star being observed, still to be filled

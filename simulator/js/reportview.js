@@ -44,7 +44,7 @@ export const NOTES = `<p>As in the paper, the simulation does not include the de
 <li><b>Clouds, fog and wind</b> only change what you see. Clouds hide the star, fog makes it faint and wind makes it tremble.</li>
 <li><b>Sun, Moon and planets</b> are in the right place, but you can observe only the stars.</li>
 <li><b>The star moves at its real speed,</b> as in a telescope with 30 magnifications, if you sit about 60 cm from the screen and the zoom of the browser is 100%.</li>
-<li><b>Every screen is a little late,</b> by one to three frames. This moves your marks slightly towards late.</li></ul></details>
+<li><b>Every screen is a little late,</b> usually by one to three frames: it depends on the screen and on the computer. This moves your marks slightly towards late.</li></ul></details>
 <details><summary>Technical details</summary><ul>
 <li><b>Time.</b> UT1−UTC (DUT1) comes from the IERS. After ${day(UT1_END)} it is not known yet: the last value is kept and the field book says “assumed”. The result does not change, because the sky and the computation use the same value.</li>
 <li><b>Metres.</b> The Earth is a sphere of radius 6371 km: 1″ of latitude is 30.9 m. Polar motion is not included.</li>
@@ -65,7 +65,7 @@ export function render(root, r, on) {
   <section class="todo"><h2>${done ? 'Well done' : 'What to improve'}</h2><ol>${tips.map(o => `<li><b>${esc(o.act)}</b>${nb(esc(o.why))}</li>`).join('')}</ol></section>
   <section><h2>Star by star</h2>${timing(a, stars)}<p class="fine">Each dot is a mark, compared with the instant when the star was really on the line.${a.delay.n ? ` The dashed line is your average: ${W.sec(a.delay.mean)} ${W.late(a.delay.mean)}.` : ''} Only a simulator can know this: in the field you would see only the residuals.</p></section>
   <section><h2>How the errors add up</h2><div class="two">${steps(a, c.L)}<ul class="sum">${c.L.map(q => `<li style="--c:${COL[q.k]}"><b>${W.causeName(q.k)}</b><span>${W.shift(q)}</span></li>`).join('')}<li class="tot"><b>Total error</b><span>${W.shift({ e: t.east, n: t.north, m: t.dist })}</span></li></ul></div><p class="fine">Follow the arrows from Station A to your position. Shifts in opposite directions cancel each other.</p></section>
-  <section class="react"><h2>Your timing habit</h2><p>You see the star coming, so you may always press a little late or a little early. Late moves you west, early moves you east. One second is ${metres(464.6 * cos)} of longitude here<span class="screen">, because the Earth turns by 15.04″</span>. The latitude does not change. <span class="screen">Move the slider and look at the map.</span></p>
+  <section class="react"><h2>Your timing habit</h2><p>You see the star coming, so you may always press a little late or a little early. Late moves you west, early moves you east. One second is ${metres(464.6 * cos)} of longitude here<span class="screen">, because the Earth turns by 15.04″</span>. The latitude does not change, because the error is the same for every mark. <span class="screen">Move the slider and look at the map.</span></p>
     <label for="tau">Seconds to remove from every mark: <output id="tau-v"></output></label><input type="range" id="tau" min="-0.5" max="1" step="0.01"><p id="tau-t" aria-live="polite"></p>
     <div class="row screen">${a.delay.n ? '<button id="tau-m" class="soft">Show my measured value</button>' : ''}<button id="tau-u" class="soft">Use it from now on</button></div><p class="fine screen" id="tau-n">Tonight's result does not change. The value is applied to your next stations, where you can switch it off.</p></section>
   <section><h2>Coordinates and adjustment</h2><div class="scroll"><table class="co"><thead><tr><th></th><th>Latitude</th><th>Longitude</th></tr></thead><tbody>
@@ -80,6 +80,7 @@ export function render(root, r, on) {
   <div class="row end screen"><button id="r-new" class="main">New night</button><button id="r-pdf" class="soft">Print or save as PDF</button></div><div class="tip" hidden></div>`;
   const draw = () => { const w = width(); $(root, '#r-rose').innerHTML = rose(a, stars, sky); const h = $(root, '#r-hist'); if (h) h.innerHTML = history(r.history, w); }; draw();
   const tau = $(root, '#tau'), show = (value, move = true) => { const g = fix(sky, stars, value); $(root, '#tau-v').textContent = `${sgn(value, 2)} s`; if (!g || g.weak) return; $(root, '#tau-t').textContent = W.sliderText(value, diff(g, T, M_PER_AS)); if (move) on.slide(value, g); };
+  { const L = [r.corr, a.delay.n ? a.delay.mean : 0]; tau.min = Math.min(-.5, Math.floor(Math.min(...L) * 10 - 2) / 10); tau.max = Math.max(1, Math.ceil(Math.max(...L) * 10 + 2) / 10); } // the slider always reaches the measured value
   tau.value = r.corr; show(+tau.value, false); tau.oninput = () => { const x = +tau.value; show(Math.abs(x - r.corr) < .005 ? r.corr : x); $(root, '#tau-u').textContent = 'Use it from now on'; };
   const mb = $(root, '#tau-m'); if (mb) mb.onclick = () => { tau.value = a.delay.mean; tau.oninput(); };
   $(root, '#tau-u').onclick = e => { on.use(+tau.value); e.target.textContent = `${sgn(+tau.value, 2)} s will be removed`; };

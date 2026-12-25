@@ -3,7 +3,7 @@ import { HERE } from './model.js';
 import { stats } from '../simulator/js/observe.js';
 import { M_PER_AS } from '../simulator/js/config.js';
 
-export const NEED = 8, WINDOW = .6, TURN = 15.04107; // presses for each trial; s from the true instant; arcseconds of rotation of the Earth in a second
+export const NEED = 8, WINDOW = .6, LATE = 1, TURN = 15.04107; // presses for each trial; s from the true instant; arcseconds of rotation of the Earth in a second
 /** Metres to the east in Milan for presses late by t seconds. */
 export const eastOf = t => -t * TURN * M_PER_AS * Math.cos(HERE.lat);
 export const effect = t => { const m = Math.round(Math.abs(eastOf(t))); return m ? `${m}\u00a0m\u00a0${t > 0 ? 'west' : 'east'}` : 'no shift'; };
@@ -19,7 +19,7 @@ export function mount() {
   // ---- the three trials: each has a drawing for the frame p and a way to weigh a press at t
   const make = {
     surprise() { let at = now() + 1500 + 2500 * Math.random(), seen = null; const again = () => { at = now() + 1500 + 2500 * Math.random(); seen = null; lab.next = null; };
-      return { draw(x, W, H, p) { if (seen === null && p >= at) seen = lab.next = p; if (seen !== null) glow(x, W / 2, H / 2, 34); }, press(t) { if (seen === null || t < seen) { again(); return drop('Too soon: the light was not there yet.'); } const d = (t - seen) / 1000; again(); keep(d); } }; },
+      return { draw(x, W, H, p) { if (seen === null && p >= at) seen = lab.next = p; if (seen !== null) glow(x, W / 2, H / 2, 34); }, press(t) { if (seen === null || t < seen) { again(); return drop('Too soon: the light was not there yet.'); } const d = (t - seen) / 1000; again(); d > LATE ? drop('Too late: that press does not count.') : keep(d); } }; },
     rhythm() { const t0 = now() + 1200, seen = new Map(), used = new Set(); let beat = -1;
       return { draw(x, W, H, p) { const k = Math.floor((p - t0) / 1000); if (k >= 0 && k !== beat) { beat = k; seen.set(k, p); wait = wait.filter(q => q.k !== k || (weigh(q), false)); } lab.next = t0 + 1000 * (Math.max(k, -1) + 1); dial(x, W, H, Math.max(0, beat), k >= 0 ? p - seen.get(beat) : 1e3); },
         press(t) { const k = Math.max(0, Math.round((t - t0) / 1000)); if (used.has(k)) return drop('Two presses on the same beat: the second does not count.'); used.add(k); const q = { t, k }; seen.has(k) ? weigh(q) : wait.push(q); } };

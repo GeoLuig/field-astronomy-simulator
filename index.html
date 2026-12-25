@@ -82,7 +82,7 @@
   <figure class="world"><canvas id="c-map" role="img" aria-label="Flat chart of the world. The circle holds every place where the star has the height you chose; its centre is the point under the star."></canvas><b id="c-milan" hidden>Milan</b><noscript><p>The chart needs JavaScript. The text explains the idea without it.</p></noscript></figure>
   <div class="ctl">
     <div class="need"><label for="c-alt">Height of <span id="c-name">Aldebaran</span>: <output id="c-out" for="c-alt">62.0°</output></label><input id="c-alt" type="range" min="20" max="80" step="0.1" value="62"><p id="c-rad" aria-live="polite"></p></div>
-    <ol class="beats"><li class="on">These are circles of equal altitude.</li><li>Two circles cross in two places.</li><li>The third star decides.</li></ol>
+    <ol class="beats"><li class="on">These are circles of equal altitude.</li><li>Two circles usually cross in two places.</li><li>The third star decides.</li></ol>
     <p class="need"><button id="c-add" class="ghost" type="button">Add a star</button></p>
   </div>
   <svg id="c-arc" class="need" viewBox="0 0 280 300" role="img" aria-label="The theodolite and the star on its arc of altitude"><path d="M0 262c60-16 130-20 280-6v44H0z" fill="#081d25"/><path class="ax" d="M57 216h216M57 216V8"/><path class="ax q" d="M57 24a192 192 0 0 1 192 192"/><g id="c-tk"></g><g id="c-more"></g><path id="c-wedge"/><path id="c-ray"/><text id="c-deg"></text><g transform="translate(26 183) scale(.28)"><use href="#theo"/><g id="c-tube"><use href="#tube"/></g><use href="#hub"/></g><g id="c-star"><circle r="24" fill="#fff0"/><circle r="11" fill="#a8e6f03d"/><circle r="5" fill="#fff"/><circle class="ring" r="13"/></g></svg>
@@ -91,7 +91,7 @@
 <section id="time" class="demo d2" aria-labelledby="h-tim">
   <figure class="street"><div id="w-map" aria-label="Street map of Piazza Leonardo da Vinci, Milan, with the true position and the one you would find" role="img"></div><p id="w-note" role="status" hidden></p><noscript><p>The map needs JavaScript. The text explains the idea without it.</p></noscript></figure>
   <div class="say"><h2 id="h-tim">Time is longitude</h2>
-    <p>The Earth turns by 15 arcseconds every second. If your watch is one second fast, your position moves 326 metres west in Milan. The latitude does not change.</p>
+    <p>The Earth turns by 15 arcseconds every second. If your watch is one second fast, your position moves 326 metres west in Milan. The latitude does not change, because the error is the same for every star.</p>
     <div class="need watch"><div id="w-chron" aria-hidden="true"></div><div><label for="w-tau">Your watch is <output id="w-out" for="w-tau">right</output></label><input id="w-tau" type="range" min="-1" max="1" step="0.01" value="0"><p class="ends"><span>1 s slow</span><span>1 s fast</span></p><p id="w-res" aria-live="polite"></p></div></div>
     <p>Pressing always late, or always early, does the same. The simulator measures it and shows you how to remove it.</p></div>
 </section>
